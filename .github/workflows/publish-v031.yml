@@ -1,0 +1,52 @@
+name: Publish verified NiJing v0.3.1
+on:
+  push:
+    branches: [publish-v0.3.1]
+    paths: ['.github/workflows/publish-v031.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Limcrence/NiJing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify all four Windows release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > verify.sha256 <<'EOF'
+          3e81d64604e694d33c9335945eee586cb784702544d271d978ad066db74dd64e  NiJing-0.3.1-setup.exe
+          5f642be2538b3c3200f2269e10bc94470c9498c311235adb904b9b0672c928b9  NiJing-0.3.1-portable.zip
+          6891bd278e01b060ef645b41a02d9a98b7e919edfd359cbe88357ed933f00c71  nijing-update.json
+          34877a5c537b4aeb18102a28973688c9ffaa9303baa17a3e1a69a88ab62d35bf  SHA256SUMS.txt
+          EOF
+          base='https://gitcode.com/Limcrence/NiJing/releases/download/v0.3.1'
+          while read -r hash file; do
+            for i in {1..40}; do
+              if curl --proto '=https' -fsSL --connect-timeout 15 --max-time 360 "$base/$file" -o "$file" && echo "$hash  $file" | sha256sum -c -; then break; fi
+              sleep 12
+            done
+          done < verify.sha256
+          sha256sum -c verify.sha256
+      - name: Publish Windows x64
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Limcrence/NiJing
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'EOF'
+          **从 0.3.0 升级需要手动下载一次。** 从 0.3.1 开始，打开拟境可收到后续更新提醒。
+
+          - 减少配乐失真，自动跳过严重失真或无声的结果。已经失真的旧作品需要重新生成。
+          - 修复同名文件播放旧声音的问题。Lo-Fi 钢琴预设可轮换三种编曲。
+          - 新增更新提醒和下载进度，每天最多自动检查一次，可在「设置 → 关于」关闭。不上传音频和创作内容。
+
+          安装版请下载 **setup.exe**，免安装版请下载 **portable.zip** 并完整解压到新文件夹。请保留原来的模型和素材目录。更新清单已签名，程序未做 Windows 代码签名。平台自动生成的源码包仅包含介绍和截图。
+
+          [国内下载](https://gitcode.com/Limcrence/NiJing/releases)
+          EOF
+          gh release create v0.3.1 --target main --title '拟境 0.3.1 · Windows x64' --notes-file notes.md --draft NiJing-0.3.1-setup.exe NiJing-0.3.1-portable.zip nijing-update.json SHA256SUMS.txt
+          gh release view v0.3.1 --json assets --jq '.assets[]|[.digest,.name]|@tsv' | sed 's/^sha256://;s/\t/  /' | sort > uploaded.sha256
+          diff -u <(sort verify.sha256) uploaded.sha256
+          gh release edit v0.3.1 --draft=false --latest
