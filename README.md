@@ -31,3 +31,4 @@
 
 遇到问题，欢迎在 [Issues](https://github.com/Limcrence/NiJing/issues) 附上拟境版本、Windows 版本、所选设备和复现步骤。发截图或日志前请遮住个人信息。
 
+作者爱发电主页：[https://ifdian.net/a/limewater](https://ifdian.net/a/limewater)（支持拟境持续更新）。
