@@ -4,7 +4,7 @@
 
 在 Windows 上用中文生成音效，把几段声音叠出氛围，或给视频做一段配乐。拟境在你的电脑上运行，免费使用，无需注册。模型准备好后可以断网创作。
 
-[下载安装版](https://github.com/Limcrence/NiJing/releases/download/v0.3.1/NiJing-0.3.1-setup.exe)　·　[下载免安装版](https://github.com/Limcrence/NiJing/releases/download/v0.3.1/NiJing-0.3.1-portable.zip)　·　[版本记录与校验值](https://github.com/Limcrence/NiJing/releases)　·　[反馈问题](https://github.com/Limcrence/NiJing/issues)
+[下载安装版](https://github.com/Limcrence/NiJing/releases/download/v0.4.0/NiJing-0.4.0-setup.exe)　·　[下载免安装版](https://github.com/Limcrence/NiJing/releases/download/v0.4.0/NiJing-0.4.0-portable.zip)　·　[版本记录与校验值](https://github.com/Limcrence/NiJing/releases)　·　[反馈问题](https://github.com/Limcrence/NiJing/issues)
 
 ![拟境的拟音工作区，正在展示一段 12 秒的松林风声](studio.png)
 
