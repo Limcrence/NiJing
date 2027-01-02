@@ -6,6 +6,9 @@
 
 [下载安装版](https://github.com/Limcrence/NiJing/releases/download/v0.4.0/NiJing-0.4.0-setup.exe)　·　[下载免安装版](https://github.com/Limcrence/NiJing/releases/download/v0.4.0/NiJing-0.4.0-portable.zip)　·　[版本记录与校验值](https://github.com/Limcrence/NiJing/releases)　·　[反馈问题](https://github.com/Limcrence/NiJing/issues)
 
+> **在 REAPER 里做拟音？** 框选两句台词之间的空档，输入「雨点敲在车窗上」，拟境会按选区时长生成声音，放到选区开头。  
+> [在闲鱼查看拟境 VST3 插件版](https://www.goofish.com/item?id=1110951419643)（单独付费，搜「拟境 NiJing VST3」） · Windows 10/11 64 位，目前仅在 REAPER 实测。用剪映或只需导出 WAV，下载上面的免费独立版就够了。
+
 ![拟境的拟音工作区，正在展示一段 12 秒的松林风声](studio.png)
 
 ## 做一段林间清晨
